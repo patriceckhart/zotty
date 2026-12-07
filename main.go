@@ -79,6 +79,7 @@ func main() {
 		Shell:   resolveShell(*shell),
 		Dir:     resolveDir(*dir),
 		Agent:   defaultAgent(),
+		Speech:  defaultSpeech(),
 	}
 	if *upstream != "" {
 		proxy, target, err := newUpstream(*upstream)

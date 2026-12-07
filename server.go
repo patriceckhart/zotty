@@ -46,6 +46,8 @@ type Server struct {
 	Dir     string
 	// Agent locates the zot continuous host for the /agent endpoints.
 	Agent AgentConfig
+	// Speech configures local text to speech for /agent/speech.
+	Speech SpeechConfig
 	// Upstream, when set, receives every request except /term and /health.
 	// This lets one tunnel serve both zot and zotty.
 	Upstream http.Handler
@@ -79,6 +81,7 @@ func (s *Server) Handler() http.Handler {
 		mux.HandleFunc(prefix+"/agent/ask", s.serveAsk)
 		mux.HandleFunc(prefix+"/agent/reply", s.serveReply)
 		mux.HandleFunc(prefix+"/agent/approve", s.serveApprove)
+		mux.HandleFunc(prefix+"/agent/speech", s.serveSpeech)
 	}
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, "ok\n")
