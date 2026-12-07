@@ -44,6 +44,8 @@ type Server struct {
 	Origins []string
 	Shell   string
 	Dir     string
+	// Agent locates the zot continuous host for the /agent endpoints.
+	Agent AgentConfig
 	// Upstream, when set, receives every request except /term and /health.
 	// This lets one tunnel serve both zot and zotty.
 	Upstream http.Handler
@@ -73,6 +75,10 @@ func (s *Server) Handler() http.Handler {
 		mux.HandleFunc(prefix+"/git/branches", s.serveBranches)
 		mux.HandleFunc(prefix+"/git/log", s.serveLog)
 		mux.HandleFunc(prefix+"/git/show", s.serveShow)
+		mux.HandleFunc(prefix+"/agent/sessions", s.serveSessions)
+		mux.HandleFunc(prefix+"/agent/ask", s.serveAsk)
+		mux.HandleFunc(prefix+"/agent/reply", s.serveReply)
+		mux.HandleFunc(prefix+"/agent/approve", s.serveApprove)
 	}
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, "ok\n")

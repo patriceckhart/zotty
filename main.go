@@ -78,6 +78,7 @@ func main() {
 		Origins: splitOrigins(*origins),
 		Shell:   resolveShell(*shell),
 		Dir:     resolveDir(*dir),
+		Agent:   defaultAgent(),
 	}
 	if *upstream != "" {
 		proxy, target, err := newUpstream(*upstream)
